@@ -2,12 +2,16 @@ import React from 'react';
 
 const NoResults = () => (
   <svg
+    role="img"
+    aria-label="No results found illustration"
     width="160px"
     height="146px"
     viewBox="0 0 160 146"
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
   >
+    {/* Adding a title element as well for more robust accessibility */}
+    <title>No results found</title>
     <defs>
       <linearGradient
         x1="14.2197515%"

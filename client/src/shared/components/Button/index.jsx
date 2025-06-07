@@ -29,7 +29,7 @@ const defaultProps = {
 };
 
 const Button = forwardRef(
-  ({ children, variant, icon, iconSize, disabled, isWorking, onClick, ...buttonProps }, ref) => {
+  ({ children, variant, icon, iconSize, disabled, isWorking, onClick, type = "button", ...buttonProps }, ref) => {
     const handleClick = () => {
       if (!disabled && !isWorking) {
         onClick();
@@ -39,6 +39,7 @@ const Button = forwardRef(
     return (
       <StyledButton
         {...buttonProps}
+        type={type}
         onClick={handleClick}
         variant={variant}
         disabled={disabled || isWorking}

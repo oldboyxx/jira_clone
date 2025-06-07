@@ -20,6 +20,7 @@ const propTypes = {
   isMulti: PropTypes.bool.isRequired,
   withClearValue: PropTypes.bool.isRequired,
   propsRenderOption: PropTypes.func,
+  // value: current selected value(s)
 };
 
 const defaultProps = {
@@ -191,6 +192,8 @@ const SelectDropdown = ({
         {filteredOptions.map(option => (
           <Option
             key={option.value}
+            role="option" // Added role
+            aria-selected={isMulti ? value.includes(option.value) : value === option.value} // Added aria-selected
             data-select-option-value={option.value}
             data-testid={`select-option:${option.label}`}
             onMouseEnter={handleOptionMouseEnter}
@@ -201,7 +204,12 @@ const SelectDropdown = ({
         ))}
 
         {isOptionCreatable && (
+          // This is a "create new" button, not a selectable option in the listbox sense initially
+          // It could have role="button" or be handled as a special kind of option.
+          // For now, treating it as a special option that, when clicked, performs an action.
           <Option
+            role="option" // Or consider role="button" if it doesn't represent a choice from a list
+            aria-selected={false} // This is not a "selected" item from the list
             data-create-option-label={searchValue}
             onMouseEnter={handleOptionMouseEnter}
             onClick={() => createOption(searchValue)}

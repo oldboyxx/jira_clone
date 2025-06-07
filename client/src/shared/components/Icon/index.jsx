@@ -44,6 +44,7 @@ const propTypes = {
   size: PropTypes.number,
   left: PropTypes.number,
   top: PropTypes.number,
+  ariaLabel: PropTypes.string, // New prop for accessible label
 };
 
 const defaultProps = {
@@ -51,11 +52,29 @@ const defaultProps = {
   size: 16,
   left: 0,
   top: 0,
+  ariaLabel: undefined,
 };
 
-const Icon = ({ type, ...iconProps }) => (
-  <StyledIcon {...iconProps} data-testid={`icon:${type}`} code={fontIconCodes[type]} />
-);
+const Icon = ({ type, className, size, left, top, ariaLabel, ...restProps }) => {
+  const iconProps = {
+    className,
+    size,
+    left,
+    top,
+    code: fontIconCodes[type],
+    'data-testid': `icon:${type}`,
+    ...restProps,
+  };
+
+  if (ariaLabel) {
+    iconProps['role'] = 'img';
+    iconProps['aria-label'] = ariaLabel;
+  } else {
+    iconProps['aria-hidden'] = 'true';
+  }
+
+  return <StyledIcon {...iconProps} />;
+};
 
 Icon.propTypes = propTypes;
 Icon.defaultProps = defaultProps;

@@ -24,14 +24,17 @@ class User extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column('varchar')
+  @Column('varchar', { length: 100 })
   name: string;
 
-  @Column('varchar')
+  @Column('varchar', { length: 255, unique: true, nullable: false })
   email: string;
 
-  @Column('varchar', { length: 2000 })
-  avatarUrl: string;
+  @Column('varchar', { length: 255, nullable: true })
+  avatarUrl?: string | null;
+
+  @Column('varchar', { length: 255, nullable: false, select: false })
+  passwordHash: string;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;

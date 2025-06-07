@@ -22,6 +22,15 @@ export const StyledButton = styled.button`
     opacity: 0.6;
     cursor: default;
   }
+  &:focus-visible {
+    outline: 2px solid ${color.primary};
+    outline-offset: 2px;
+  }
+  /* Fallback for browsers that don't support :focus-visible if needed,
+     but most modern browsers do. If specific broader support is required,
+     a simple :focus style could be added, but it might be too noisy for mouse users.
+     For now, relying on :focus-visible and browser default for :focus if :focus-visible is not supported.
+   */
 `;
 
 const colored = css`

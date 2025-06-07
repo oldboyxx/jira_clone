@@ -11,9 +11,11 @@ const defaultProps = {
   size: 40,
 };
 
-const ProjectAvatar = ({ className, size }) => (
-  <span className={className}>
+const ProjectAvatar = ({ className, size, ...otherProps }) => (
+  <span className={className} {...otherProps}>
     <svg
+      role="img"
+      aria-label="Project avatar"
       width={size}
       height={size}
       style={{ borderRadius: 3 }}

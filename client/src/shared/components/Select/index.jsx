@@ -25,6 +25,7 @@ const propTypes = {
   defaultValue: PropTypes.any,
   placeholder: PropTypes.string,
   invalid: PropTypes.bool,
+  required: PropTypes.bool, // For aria-required
   options: PropTypes.array.isRequired,
   onChange: PropTypes.func.isRequired,
   onCreate: PropTypes.func,
@@ -32,6 +33,7 @@ const propTypes = {
   withClearValue: PropTypes.bool,
   renderValue: PropTypes.func,
   renderOption: PropTypes.func,
+  // Allow pass-through of other aria attributes like aria-label, aria-labelledby
 };
 
 const defaultProps = {
@@ -43,6 +45,7 @@ const defaultProps = {
   defaultValue: undefined,
   placeholder: 'Select',
   invalid: false,
+  required: false,
   onCreate: undefined,
   isMulti: false,
   withClearValue: true,
@@ -59,6 +62,7 @@ const Select = ({
   defaultValue,
   placeholder,
   invalid,
+  required, // Added
   options,
   onChange,
   onCreate,
@@ -66,6 +70,7 @@ const Select = ({
   withClearValue,
   renderValue: propsRenderValue,
   renderOption: propsRenderOption,
+  ...otherProps // To catch aria-label, aria-labelledby etc.
 }) => {
   const [stateValue, setStateValue] = useState(defaultValue || (isMulti ? [] : null));
   const [isDropdownOpen, setDropdownOpen] = useState(false);
@@ -138,15 +143,23 @@ const Select = ({
     <StyledSelect
       className={className}
       variant={variant}
+      {...otherProps} // Spread other props here
       ref={$selectRef}
+      role="button" // Added role
       tabIndex="0"
+      aria-haspopup="listbox" // Added
+      aria-expanded={isDropdownOpen} // Added
+      aria-invalid={invalid || undefined} // Added
+      aria-required={required || undefined} // Added
       onKeyDown={handleFocusedSelectKeydown}
-      invalid={invalid}
+      invalid={invalid} // Keep for styling if needed
     >
+      {/* The ValueContainer is part of the "button" presentation */}
       <ValueContainer
         variant={variant}
         data-testid={name ? `select:${name}` : 'select'}
         onClick={activateDropdown}
+        // aria-hidden could be true if we ensure all info is on StyledSelect via aria-label/labelledby
       >
         {isValueEmpty && <Placeholder>{placeholder}</Placeholder>}
 
@@ -163,12 +176,26 @@ const Select = ({
                   removeOptionValue: () => removeOptionValue(optionValue),
                 })
               ) : (
-                <ValueMultiItem key={optionValue} onClick={() => removeOptionValue(optionValue)}>
+                  <ValueMultiItem
+                    key={optionValue}
+                    role="button"
+                    tabIndex="0"
+                    onClick={() => removeOptionValue(optionValue)}
+                    onKeyDown={event => {
+                      if (event.keyCode === KeyCodes.ENTER || event.keyCode === KeyCodes.SPACE) {
+                        event.preventDefault();
+                        removeOptionValue(optionValue);
+                      }
+                    }}
+                    aria-label={`Remove ${getOptionLabel(optionValue)}`}
+                  >
                   {getOptionLabel(optionValue)}
+                    {/* Icon is now decorative due to aria-label on ValueMultiItem */}
                   <Icon type="close" size={14} />
                 </ValueMultiItem>
               ),
             )}
+              {/* "AddMore" is a div with text and a decorative icon, seems okay as is, could be a button too if it had specific focus/interaction beyond text */}
             <AddMore>
               <Icon type="plus" />
               Add more

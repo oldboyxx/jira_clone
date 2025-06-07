@@ -10,12 +10,17 @@
     "start:production": "cd api && npm run start:production && cd ../client && npm run start:production"
   },
   "devDependencies": {
-    "husky": "^4.0.0-beta.5"
+    "husky": "^4.0.0-beta.5",
+    "ts-node": "^10.9.2",
+    "typeorm": "^0.3.24",
+    "typescript": "^5.8.3"
   },
   "husky": {
     "hooks": {
       "pre-commit": "npm run pre-commit"
     }
   },
-  "dependencies": {}
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
 }

@@ -18,9 +18,12 @@ const defaultProps = {
 };
 
 const Avatar = ({ className, avatarUrl, name, size, ...otherProps }) => {
+  const accessibleName = name ? `Avatar of ${name}` : 'User avatar';
   const sharedProps = {
     className,
     size,
+    role: 'img',
+    'aria-label': accessibleName,
     'data-testid': name ? `avatar:${name}` : 'avatar',
     ...otherProps,
   };
@@ -31,7 +34,7 @@ const Avatar = ({ className, avatarUrl, name, size, ...otherProps }) => {
 
   return (
     <Letter color={getColorFromName(name)} {...sharedProps}>
-      <span>{name.charAt(0)}</span>
+      <span>{name ? name.charAt(0) : '?'}</span>
     </Letter>
   );
 };
